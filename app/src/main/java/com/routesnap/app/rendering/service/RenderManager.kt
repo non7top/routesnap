@@ -205,7 +205,10 @@ class RenderManager
          *  - each track plays its trimmed region once, with fadeIn/fadeOut
          *  - the last track loops to fill the remaining video duration
          */
-        private fun buildMusicSequence(trip: TripManifest, videoMs: Long): EditedMediaItemSequence {
+        private fun buildMusicSequence(
+            trip: TripManifest,
+            videoMs: Long,
+        ): EditedMediaItemSequence {
             val videoMs = videoMs.coerceAtLeast(1L)
             val tracks = trip.musicTracks
             val items = mutableListOf<EditedMediaItem>()
@@ -278,11 +281,11 @@ class RenderManager
             val videoEffects =
                 buildList {
                     // kenBurnsZoomToRect must run on the raw photo before portraitPresentation
-                    // scales the frame — otherwise ZoomRect coords map to the output frame and
+                    // scales the frame - otherwise ZoomRect coords map to the output frame and
                     // custom rects have no effect. Presentation is always LAST.
                     //
                     // The review screen shows each photo at its natural aspect ratio so the box
-                    // fills the photo with no letterboxing — ZoomRect box-space == photo-space.
+                    // fills the photo with no letterboxing - ZoomRect box-space == photo-space.
                     val photoAspect = segment.photoAspectRatio ?: 1f
                     val isLandscape = photoAspect > 1f
                     val (defStart, defEnd) =
@@ -327,7 +330,7 @@ class RenderManager
         ): EditedMediaItem {
             val videoEffects =
                 buildList {
-                    // Video duration unknown — pass -1 so tail fade is skipped.
+                    // Video duration unknown - pass -1 so tail fade is skipped.
                     if (transition.type != TransitionType.NONE) {
                         add(FadeRgbMatrix(-1L, 0L, 0L, transition.type))
                     }
@@ -384,7 +387,7 @@ class RenderManager
 
         /**
          * Ken Burns interpolation from startRect to endRect.
-         * Rects use normalized 0–1 coordinates over the photo; scale capped at 8×.
+         * Rects use normalized 0-1 coordinates over the photo; scale capped at 8×.
          */
         private fun kenBurnsZoomToRect(
             startRect: ZoomRect,
@@ -497,7 +500,7 @@ class RenderManager
          * making it work correctly for both video and image (setImageDurationMs) segments,
          * unlike BitmapOverlay.getOverlaySettings() which is not called per-frame on images.
          *
-         * @param segmentDurationUs total segment duration; -1 = unknown — tail is skipped
+         * @param segmentDurationUs total segment duration; -1 = unknown - tail is skipped
          * @param headFadeDurationUs ramp at segment start; 0 = no head fade
          * @param tailFadeDurationUs ramp at segment end; 0 or segmentDurationUs<=0 = no tail fade
          * @param type FADE_BLACK, FADE_WHITE, or FLASH
