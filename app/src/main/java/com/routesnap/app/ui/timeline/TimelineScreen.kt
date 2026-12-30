@@ -420,13 +420,14 @@ private fun TimelineItem(
                     AssistChip(
                         onClick = onAddText,
                         label = {
-                            val labelText = if (hasOverlay) {
-                                segment.overlay!!.text.take(20).let {
-                                    if (segment.overlay!!.text.length > 20) "$it…" else it
+                            val labelText =
+                                if (hasOverlay) {
+                                    segment.overlay!!.text.take(20).let {
+                                        if (segment.overlay!!.text.length > 20) "$it…" else it
+                                    }
+                                } else {
+                                    "Add text"
                                 }
-                            } else {
-                                "Add text"
-                            }
                             Text(labelText, style = MaterialTheme.typography.labelSmall)
                         },
                         modifier = Modifier.padding(top = 4.dp),

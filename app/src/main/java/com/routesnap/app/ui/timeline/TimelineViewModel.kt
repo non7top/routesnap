@@ -250,16 +250,21 @@ class TimelineViewModel
             _uiState.value = _uiState.value.copy(overlaySegment = null)
         }
 
-        fun saveSegmentOverlay(segmentId: String, overlay: SegmentOverlay?) {
+        fun saveSegmentOverlay(
+            segmentId: String,
+            overlay: SegmentOverlay?,
+        ) {
             viewModelScope.launch {
                 val tripId = _uiState.value.tripId ?: return@launch
-                tripRepository.updateSegmentOverlay(tripId, segmentId, overlay)
-                _uiState.value = _uiState.value.copy(
-                    segments = _uiState.value.segments.map { seg ->
-                        if (seg.id == segmentId) seg.copy(overlay = overlay) else seg
-                    },
-                    overlaySegment = null,
-                )
+                tripRepository.updateSegment(tripId, segmentId) { it.copy(overlay = overlay) }
+                _uiState.value =
+                    _uiState.value.copy(
+                        segments =
+                            _uiState.value.segments.map { seg ->
+                                if (seg.id == segmentId) seg.copy(overlay = overlay) else seg
+                            },
+                        overlaySegment = null,
+                    )
             }
         }
     }

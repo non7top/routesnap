@@ -90,12 +90,9 @@ class PhotoReviewViewModel
             val segment = state.current ?: return
             val id = tripId ?: return
             viewModelScope.launch {
-                tripRepository.updateSegmentZoomRects(
-                    tripId = id,
-                    segmentId = segment.id,
-                    startRect = state.startRect,
-                    endRect = state.endRect,
-                )
+                tripRepository.updateSegment(id, segment.id) {
+                    it.copy(startZoomRect = state.startRect, endZoomRect = state.endRect, isReviewed = true)
+                }
             }
         }
     }

@@ -11,12 +11,10 @@ import com.routesnap.app.data.local.TripManifestEntity
 import com.routesnap.app.domain.clustering.ClusteringAlgorithm
 import com.routesnap.app.domain.model.AspectRatio
 import com.routesnap.app.domain.model.RenderStatus
-import com.routesnap.app.domain.model.SegmentOverlay
 import com.routesnap.app.domain.model.TemplatePreset
 import com.routesnap.app.domain.model.TransitionType
 import com.routesnap.app.domain.model.TripManifest
 import com.routesnap.app.domain.model.TripSegment
-import com.routesnap.app.domain.model.ZoomRect
 import com.squareup.moshi.FromJson
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.ToJson
@@ -97,25 +95,13 @@ class TripRepository(
         saveTrip(trip.copy(template = template, aspectRatio = aspectRatio, transitionOverride = transitionOverride))
     }
 
-    suspend fun updateSegmentZoomRects(
+    suspend fun updateSegment(
         tripId: String,
         segmentId: String,
-        startRect: ZoomRect,
-        endRect: ZoomRect,
+        transform: (TripSegment) -> TripSegment,
     ) {
         val trip = getTripById(tripId) ?: return
-        val updated =
-            trip.copy(
-                segments =
-                    trip.segments.map { seg ->
-                        if (seg.id == segmentId) {
-                            seg.copy(startZoomRect = startRect, endZoomRect = endRect, isReviewed = true)
-                        } else {
-                            seg
-                        }
-                    },
-            )
-        saveTrip(updated)
+        saveTrip(trip.copy(segments = trip.segments.map { if (it.id == segmentId) transform(it) else it }))
     }
 
     /**
@@ -143,21 +129,6 @@ class TripRepository(
             )
         saveTrip(trip)
         return trip
-    }
-
-    suspend fun updateSegmentOverlay(
-        tripId: String,
-        segmentId: String,
-        overlay: SegmentOverlay?,
-    ) {
-        val trip = getTripById(tripId) ?: return
-        saveTrip(
-            trip.copy(
-                segments = trip.segments.map { seg ->
-                    if (seg.id == segmentId) seg.copy(overlay = overlay) else seg
-                },
-            ),
-        )
     }
 
     suspend fun updateTripName(
