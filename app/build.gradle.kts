@@ -175,7 +175,7 @@ dependencies {
 
     // Ktlint - Compose rules for lint checks that work with Kotlin 2.0+
     // Replaces broken Android lint detectors (NullSafeMutableLiveData, RememberInComposition)
-    ktlintRuleset("io.nlopez.compose.rules:ktlint:0.6.4")
+    ktlintRuleset("io.nlopez.compose.rules:ktlint:0.7.0")
 
     // Detekt - Compose rules for static analysis (works with Kotlin 2.0+)
     // Complements ktlint (formatting) with deep code analysis
