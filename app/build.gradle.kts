@@ -179,7 +179,7 @@ dependencies {
 
     // Detekt - Compose rules for static analysis (works with Kotlin 2.0+)
     // Complements ktlint (formatting) with deep code analysis
-    detektPlugins("io.nlopez.compose.rules:detekt:0.6.4")
+    detektPlugins("io.nlopez.compose.rules:detekt:0.7.0")
 }
 
 // Ktlint configuration - use ktlint 1.8.0 for compose-rules compatibility
