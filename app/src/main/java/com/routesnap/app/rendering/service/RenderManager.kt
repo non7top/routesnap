@@ -247,7 +247,7 @@ class RenderManager
             val videoEffects =
                 buildList {
                     add(portraitPresentation())
-                    // Video duration unknown — pass -1 so tail fade is skipped.
+                    // Video duration unknown - pass -1 so tail fade is skipped.
                     if (transition.type != TransitionType.NONE) {
                         add(FadeRgbMatrix(-1L, 0L, 0L, transition.type))
                     }
@@ -333,7 +333,7 @@ class RenderManager
 
         /**
          * Ken Burns interpolation from startRect to endRect.
-         * Rects use normalized 0–1 coordinates over the photo; scale capped at 8×.
+         * Rects use normalized 0-1 coordinates over the photo; scale capped at 8×.
          */
         private fun kenBurnsZoomToRect(
             startRect: ZoomRect,
@@ -441,7 +441,9 @@ class RenderManager
             _renderState.value = RenderState.Cancelled
         }
 
-        private class TextBitmapOverlay(overlay: SegmentOverlay) : BitmapOverlay() {
+        private class TextBitmapOverlay(
+            overlay: SegmentOverlay,
+        ) : BitmapOverlay() {
             private val bitmap: Bitmap = buildTextBitmap(overlay.text)
             private var startUs = -1L
             private val fadeInUs = 500_000L
@@ -455,8 +457,8 @@ class RenderManager
                 return OverlaySettings
                     .Builder()
                     .setAlphaScale(alpha)
-                    .setAnchor(0.88f, 0.88f)
-                    .setOverlayAnchor(1f, 1f)
+                    .setBackgroundFrameAnchor(0.88f, 0.88f)
+                    .setOverlayFrameAnchor(1f, 1f)
                     .build()
             }
 
@@ -537,7 +539,7 @@ class RenderManager
          * making it work correctly for both video and image (setImageDurationMs) segments,
          * unlike BitmapOverlay.getOverlaySettings() which is not called per-frame on images.
          *
-         * @param segmentDurationUs total segment duration; -1 = unknown — tail is skipped
+         * @param segmentDurationUs total segment duration; -1 = unknown - tail is skipped
          * @param headFadeDurationUs ramp at segment start; 0 = no head fade
          * @param tailFadeDurationUs ramp at segment end; 0 or segmentDurationUs<=0 = no tail fade
          * @param type FADE_BLACK, FADE_WHITE, or FLASH
